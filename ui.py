@@ -616,6 +616,85 @@ details.jf-details div { font-size: 0.9rem; line-height: 1.7; color: #3A4056; pa
     .jf-feat-grid, .jf-steps { grid-template-columns: 1fr; }
     .jf-stats { gap: 1.4rem; }
 }
+
+/* ---------- Header di HP ----------
+   Hanya berlaku di layar <= 640px (titik di mana Streamlit menumpuk kolom).
+   Di atas itu, tampilan desktop/tablet tidak tersentuh. */
+@media (max-width: 640px) {
+    /* Navbar landing & halaman login: logo di kiri, tombol di kanan, satu baris */
+    .st-key-topnav [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 0.5rem !important;
+    }
+    .st-key-topnav [data-testid="stColumn"] {
+        width: auto !important; min-width: 0 !important; flex: none !important;
+    }
+    .st-key-topnav [data-testid="stColumn"]:nth-child(2) { display: none !important; }
+    .st-key-topnav .jf-logo img, .st-key-appnav .jf-logo img { height: 36px !important; }
+    .st-key-nav_login button, .st-key-nav_back button {
+        min-height: 2.4rem; padding: 0.3rem 1rem; font-size: 0.9rem;
+    }
+
+    /* Navbar setelah login */
+    .st-key-appnav {
+        padding: 0.5rem 0.7rem; margin-bottom: 1rem; border-radius: 16px;
+    }
+    .st-key-appnav [data-testid="stHorizontalBlock"] {
+        display: grid !important; align-items: center; gap: 0.5rem !important;
+    }
+    .st-key-appnav [data-testid="stColumn"] {
+        width: auto !important; min-width: 0 !important; flex: none !important;
+    }
+
+    /* Pengguna: baris 1 = logo | profil | logout, baris 2 = tab halaman */
+    .st-key-appnav:has(.st-key-logout_user)
+    [data-testid="stHorizontalBlock"]:not([data-testid="stColumn"] [data-testid="stHorizontalBlock"]) {
+        grid-template-columns: 1fr auto auto;
+    }
+    .st-key-appnav:has(.st-key-logout_user)
+    [data-testid="stHorizontalBlock"]:not([data-testid="stColumn"] [data-testid="stHorizontalBlock"])
+    > [data-testid="stColumn"]:nth-child(1) { grid-column: 1; grid-row: 1; }
+    .st-key-appnav:has(.st-key-logout_user)
+    [data-testid="stHorizontalBlock"]:not([data-testid="stColumn"] [data-testid="stHorizontalBlock"])
+    > [data-testid="stColumn"]:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+    .st-key-appnav:has(.st-key-logout_user)
+    [data-testid="stHorizontalBlock"]:not([data-testid="stColumn"] [data-testid="stHorizontalBlock"])
+    > [data-testid="stColumn"]:nth-child(3) { grid-column: 2; grid-row: 1; }
+    .st-key-appnav:has(.st-key-logout_user)
+    [data-testid="stHorizontalBlock"]:not([data-testid="stColumn"] [data-testid="stHorizontalBlock"])
+    > [data-testid="stColumn"]:nth-child(4) { grid-column: 3; grid-row: 1; }
+
+    /* Tab halaman: tiga kolom sama lebar */
+    .st-key-appnav [data-testid="stColumn"] [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.3rem !important;
+    }
+    .st-key-appnav [data-testid="stColumn"] [data-testid="stColumn"] button {
+        min-height: 2.3rem; padding: 0.3rem 0.2rem;
+    }
+    .st-key-appnav [data-testid="stColumn"] [data-testid="stColumn"] button p {
+        font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Chip profil: hanya avatar */
+    .st-key-appnav .st-key-nav_profile button { padding: 0.15rem !important; min-height: 2.4rem; }
+    .st-key-appnav .st-key-nav_profile button > div { display: none !important; }
+    .st-key-appnav .st-key-nav_profile button::after { display: none; }
+
+    /* Logout lebih ringkas */
+    .st-key-appnav .st-key-logout_user button,
+    .st-key-appnav .st-key-logout_admin button {
+        min-height: 2.4rem; padding: 0.3rem 0.9rem; font-size: 0.9rem;
+    }
+
+    /* Admin: logo | peran | logout dalam satu baris */
+    .st-key-appnav:has(.st-key-logout_admin) [data-testid="stHorizontalBlock"] {
+        grid-template-columns: 1fr auto auto;
+    }
+    .st-key-appnav .jf-user span:nth-child(2) { display: none; }
+}
 """
 
 
