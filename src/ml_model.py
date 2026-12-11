@@ -162,11 +162,13 @@ def predict_match_score(cv_text: str, cv_skills: list, job_text: str, job_skills
     similarity = _tfidf_similarity(cv_text, job_text)
 
     # CV Screening: prioritaskan kemiripan isi CV dengan Job Description
-    final_score = round(
-        (overlap * 0.4 + similarity * 0.6) * 100,
-        2
-    )
-    used_ml_model = False
+    if _classifier is not None:
+        prob = _classifier.predict_proba([[overlap, similarity]])[0][1]
+        final_score = round(prob * 100, 2)
+        used_ml_model = True
+    else:
+        final_score = round((overlap * 0.4 + similarity * 0.6) * 100, 2)
+        used_ml_model = False
 
     return {
         "final_score": final_score,
@@ -216,7 +218,11 @@ def recommend_jobs(cv_text: str, cv_skills: list, top_n: "int | None" = None) ->
 
     
     # Skor Career Match berbobot
-    scores = (overlaps * 0.6 + similarities * 0.4) * 100
+    if _classifier is not None:
+        features = np.column_stack([overlaps, similarities])
+        scores = _classifier.predict_proba(features)[:, 1] * 100
+    else:
+        scores = (overlaps * 0.6 + similarities * 0.4) * 100
 
 
     display_cols = ["job_title", "company", "role_family", "location", "salary", "job_type", "education", "experience", "job_links", "description", "requirements"]
